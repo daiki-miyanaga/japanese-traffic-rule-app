@@ -200,65 +200,109 @@ h2 {
 }
 
 .sign-image {
-    width: 120px;
-    height: 120px;
+    width: 140px;
+    height: 140px;
     margin: 0 auto 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: bold;
-    border-radius: 10px;
     color: white;
+    position: relative;
 }
 
+/* 日本の実際の標識デザイン */
+
+/* 止まれ - 赤地に白文字の逆三角形 */
 .stop-sign {
     background: #dc3545;
-    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+    color: white;
+    font-size: 1.5rem;
+    padding-top: 20px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
 }
 
+/* 進入禁止 - 白地に赤い横棒 */
 .no-entry-sign {
-    background: #dc3545;
+    background: white;
+    border: 8px solid #dc3545;
     border-radius: 50%;
     position: relative;
+    color: transparent;
 }
 
 .no-entry-sign::after {
     content: '';
     position: absolute;
-    width: 80%;
-    height: 8px;
-    background: white;
+    width: 70%;
+    height: 14px;
+    background: #dc3545;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    border-radius: 2px;
 }
 
+/* 速度制限 - 青地に白い数字、赤い縁 */
 .speed-limit-sign {
-    background: white;
+    background: #0066cc;
+    border: 10px solid #dc3545;
+    border-radius: 50%;
+    color: white;
+    font-size: 3rem;
+    font-weight: 900;
+}
+
+/* 駐車禁止 - 青地に赤い斜線 */
+.parking-sign {
+    background: #0066cc;
     border: 8px solid #dc3545;
     border-radius: 50%;
-    color: #dc3545;
-    font-size: 2.5rem;
+    color: transparent;
+    font-size: 1.2rem;
+    position: relative;
 }
 
-.parking-sign {
-    background: #007bff;
-    border-radius: 10px;
-    font-size: 3rem;
+.parking-sign::before {
+    content: '';
+    position: absolute;
+    width: 3px;
+    height: 100px;
+    background: #dc3545;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
 }
 
+.parking-sign::after {
+    content: '駐車禁止';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
+    z-index: 1;
+}
+
+/* 横断歩道 - 青地に白い歩行者 */
 .pedestrian-sign {
-    background: #007bff;
-    border-radius: 50%;
-    font-size: 3rem;
+    background: #0066cc;
+    border-radius: 10px;
+    font-size: 3.5rem;
+    padding: 10px;
 }
 
+/* 学校地域 - 黄色いダイヤモンド形 */
 .school-sign {
     background: #ffc107;
-    border-radius: 0;
     transform: rotate(45deg);
     font-size: 3rem;
+    border: 4px solid #ff9800;
 }
 
 .school-sign::before {
