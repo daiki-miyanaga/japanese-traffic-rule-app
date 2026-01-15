@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本の交通ルール学習アプリ - Japanese Traffic Rules Learning App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <div class="container">
+            <h1 id="app-title">🚦 日本の交通ルール</h1>
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="ja">日本語</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="zh">中文</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ナビゲーション -->
+    <nav>
+        <div class="container">
+            <button class="nav-btn active" data-section="rules" id="nav-rules">交通ルール</button>
+            <button class="nav-btn" data-section="signs" id="nav-signs">道路標識</button>
+            <button class="nav-btn" data-section="quiz" id="nav-quiz">クイズ</button>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="container">
+        <!-- 交通ルールセクション -->
+        <section id="rules-section" class="content-section active">
+            <h2 id="rules-title">基本的な交通ルール</h2>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon">🚗</div>
+                    <h3 id="rule1-title">左側通行</h3>
+                    <p id="rule1-desc">日本では車は道路の左側を走行します。歩行者も左側通行が推奨されます。</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🛑</div>
+                    <h3 id="rule2-title">一時停止</h3>
+                    <p id="rule2-desc">「止まれ」の標識がある場所では、必ず一時停止し、安全確認をしてください。</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🚶</div>
+                    <h3 id="rule3-title">横断歩道</h3>
+                    <p id="rule3-desc">歩行者は横断歩道を渡りましょう。車は横断歩道の歩行者を優先しなければなりません。</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🔴</div>
+                    <h3 id="rule4-title">信号を守る</h3>
+                    <p id="rule4-desc">赤信号では停止、黄信号では注意、青信号で進行します。信号は必ず守りましょう。</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🏍️</div>
+                    <h3 id="rule5-title">ヘルメット着用</h3>
+                    <p id="rule5-desc">バイクや自転車に乗る際は、ヘルメットの着用が義務付けられています。</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🍺</div>
+                    <h3 id="rule6-title">飲酒運転禁止</h3>
+                    <p id="rule6-desc">飲酒運転は厳しく罰せられます。お酒を飲んだら絶対に運転しないでください。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 道路標識セクション -->
+        <section id="signs-section" class="content-section">
+            <h2 id="signs-title">主要な道路標識</h2>
+            <div class="signs-grid">
+                <div class="sign-card">
+                    <div class="sign-image stop-sign">止まれ</div>
+                    <h3 id="sign1-name">一時停止</h3>
+                    <p id="sign1-desc">必ず停止し、左右の安全確認をしてください。</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-image no-entry-sign">進入禁止</div>
+                    <h3 id="sign2-name">進入禁止</h3>
+                    <p id="sign2-desc">この標識がある道路への進入は禁止されています。</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-image speed-limit-sign">40</div>
+                    <h3 id="sign3-name">速度制限</h3>
+                    <p id="sign3-desc">表示された速度を超えて走行してはいけません。</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-image parking-sign">P</div>
+                    <h3 id="sign4-name">駐車可</h3>
+                    <p id="sign4-desc">この場所では駐車が許可されています。</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-image pedestrian-sign">🚶</div>
+                    <h3 id="sign5-name">横断歩道</h3>
+                    <p id="sign5-desc">歩行者が横断する場所です。歩行者優先で注意してください。</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-image school-sign">🏫</div>
+                    <h3 id="sign6-name">学校地域</h3>
+                    <p id="sign6-desc">学校周辺です。児童に特に注意してください。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- クイズセクション -->
+        <section id="quiz-section" class="content-section">
+            <h2 id="quiz-title">交通ルールクイズ</h2>
+            <div id="quiz-container">
+                <div class="quiz-card">
+                    <h3 id="quiz-question">問題が読み込まれます...</h3>
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- クイズオプションがここに動的に追加されます -->
+                    </div>
+                    <div class="quiz-controls">
+                        <button id="quiz-submit" class="btn-primary">回答する</button>
+                        <button id="quiz-next" class="btn-secondary" style="display:none;">次の問題</button>
+                    </div>
+                    <div id="quiz-result" class="quiz-result"></div>
+                    <div id="quiz-score" class="quiz-score">
+                        <span id="score-text">スコア: </span>
+                        <span id="score-value">0/0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <p id="footer-text">© 2026 日本の交通ルール学習アプリ - 安全運転を心がけましょう</p>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
